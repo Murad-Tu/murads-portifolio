@@ -1014,20 +1014,85 @@ h6 {
         linear-gradient(160deg, #241205 0%, #0b0b0b 75%);
 }
 
-.project-card-icon {
+.project-logo-showcase {
     position: absolute;
-    top: 22%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 4.5rem;
-    color: rgba(255, 255, 255, 0.85);
-    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+    top: 24%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
     pointer-events: none;
     transition: transform 0.35s ease;
 }
 
-.swiper-slide.project-card:hover .project-card-icon {
-    transform: translate(-50%, -56%) scale(1.08);
+.swiper-slide.project-card:hover .project-logo-showcase {
+    transform: translateY(-56%) scale(1.04);
+}
+
+.logo-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.logo-chip {
+    width: 74px;
+    height: 74px;
+    border-radius: 20px;
+    background: rgba(15, 15, 15, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.logo-chip-chatgpt {
+    border-color: rgba(16, 163, 127, 0.5);
+    box-shadow: 0 0 26px rgba(16, 163, 127, 0.35);
+}
+
+.logo-chip-netflix {
+    border-color: rgba(229, 9, 20, 0.55);
+    box-shadow: 0 0 26px rgba(229, 9, 20, 0.35);
+}
+
+.logo-chip-react {
+    border-color: rgba(97, 218, 251, 0.5);
+    box-shadow: 0 0 26px rgba(97, 218, 251, 0.3);
+}
+
+.logo-vs-badge {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.evangadi-logo-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 14px 36px rgba(249, 115, 22, 0.35);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    max-width: 92%;
+}
+
+.evangadi-logo-card img {
+    display: block;
+    width: 100%;
+    max-width: 245px;
+    height: auto;
+    border-radius: 8px;
 }
 
 .swiper-pagination-bullet {
