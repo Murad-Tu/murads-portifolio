@@ -2,78 +2,57 @@ import { navItems, profile, socialLinks } from '../data/portfolioData';
 
 export default function Footer() {
   return (
-    <footer className="footer py-5 border-top border-secondary border-opacity-25 mt-5 z-index-2 position-relative glass-panel">
+    <footer className="site-footer">
       <div className="container">
-        <div className="row align-items-center text-center g-4">
-          <div className="col-md-4">
-            <img
-              src="/resources/images/murad_logo.png"
-              alt={`${profile.name} Logo`}
-              style={{ height: '110px', width: '70%' }}
-              className="mb-3"
-            />
-            <p className="text-white-50 body-text small mb-0">
-              Turning Ideas Into Reality.
-              <br />
-              Design. Develop. Deliver.
-            </p>
-          </div>
-          <div className="col-md-4 d-flex flex-column align-items-center">
-            <h6
-              className="text-white mb-3"
-              style={{ letterSpacing: '2px', fontSize: '0.8rem', textTransform: 'uppercase' }}
-            >
-              Quick Links
-            </h6>
-            <ul className="list-unstyled d-flex flex-column gap-2 align-items-center m-0">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="text-white-50 text-decoration-none footer-link-hover"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-md-4 text-center">
-            <div className="d-flex justify-content-center gap-3 mb-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fs-4 footer-link-hover"
-                  style={{ color: social.footerColor }}
-                  title={social.name}
-                >
-                  <i className={social.icon} />
-                </a>
-              ))}
-            </div>
-            <p className="text-white-50 mb-0 d-flex align-items-center justify-content-center">
-              <img
-                src="https://flagcdn.com/w40/et.png"
-                alt="Ethiopia Flag"
-                style={{ width: '28px', marginRight: '10px' }}
-              />
+        <div className="footer-top">
+          <a href="#home" className="brand">
+            <span className="brand-mark">
+              M<span>T</span>
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">{profile.name}</span>
+              <span className="brand-role">{profile.roleLabel}</span>
+            </span>
+          </a>
+
+          <ul className="footer-links">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hero-socials" style={{ marginTop: 0 }}>
+            {socialLinks.map((social) => (
               <a
-                href={profile.phoneHref}
-                className="text-white-50 text-decoration-none footer-link-hover"
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill"
+                aria-label={social.name}
+                title={social.name}
               >
-                {profile.phoneDisplay}
+                <i className={social.icon} />
               </a>
-            </p>
+            ))}
           </div>
         </div>
-        <hr className="border-secondary border-opacity-25 mt-4" />
-        <p className="text-center text-white-50 small mb-0 mt-3">
-          © 2026 <span className="text-white fw-bold">{profile.name}</span>. Designed &amp; Built
-          with Murad in Ethiopia 🇪🇹
-        </p>
+
+        <div className="footer-bottom">
+          <span>
+            © 2026 <strong>{profile.name}</strong>. Built in Ethiopia 🇪🇹
+          </span>
+          <button
+            type="button"
+            className="scroll-top-btn"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <i className="fas fa-arrow-up" />
+          </button>
+        </div>
       </div>
     </footer>
   );

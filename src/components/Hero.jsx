@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Typed from 'typed.js';
-import { profile, typedRoles } from '../data/portfolioData';
+import { heroStats, profile, socialLinks, toolsList, typedRoles } from '../data/portfolioData';
 
 export default function Hero() {
   const typedRef = useRef(null);
@@ -8,69 +8,118 @@ export default function Hero() {
   useEffect(() => {
     const typed = new Typed(typedRef.current, {
       strings: typedRoles,
-      typeSpeed: 65,
-      backSpeed: 40,
+      typeSpeed: 60,
+      backSpeed: 36,
       backDelay: 1800,
       loop: true,
       showCursor: true,
       cursorChar: '|',
     });
-
     return () => typed.destroy();
   }, []);
 
   return (
-    <section id="home" className="hero d-flex align-items-center">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-lg-5 position-relative z-index-2 mt-5 mt-lg-0 d-flex justify-content-center order-1 order-lg-1 reveal-top">
-            <div className="hero-animated-border">
-              <img
-                src="/resources/images/muradcoded.png"
-                alt={`${profile.name} — Full-Stack Developer`}
-                className="img-fluid d-none d-lg-block"
-                style={{ objectFit: 'cover', width: '400px', maxWidth: '100%', aspectRatio: '1/1' }}
-              />
-              <img
-                src="/resources/images/redbg.png"
-                alt={`${profile.name} — Full-Stack Developer`}
-                className="img-fluid d-lg-none d-sm-block"
-                style={{ objectFit: 'cover', width: '400px', maxWidth: '100%', aspectRatio: '1/1' }}
-              />
+    <>
+      <section id="home" className="hero">
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <div className="hero-hello">
+              <span className="status-dot" />
+              Hello, I&apos;m Available for Work
+            </div>
+
+            <h1 className="hero-title">
+              {profile.firstName} <span>{profile.lastName}</span>
+            </h1>
+
+            <div className="hero-role">
+              <span ref={typedRef} />
+            </div>
+
+            <p className="hero-desc">
+              I&apos;m a Full-Stack Developer based in Ethiopia, passionate about building fast,
+              modern, and user-centered web applications that help brands stand out and grow.
+            </p>
+
+            <div className="hero-ctas">
+              <a href="#portfolio" className="btn btn-primary">
+                View My Work <i className="fas fa-arrow-right" />
+              </a>
+              <a href="#contact" className="btn btn-outline">
+                Hire Me <i className="fas fa-envelope" />
+              </a>
+            </div>
+
+            <div className="hero-socials">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                  aria-label={social.name}
+                  title={social.name}
+                >
+                  <i className={social.icon} />
+                </a>
+              ))}
+            </div>
+
+            <div className="hero-stats">
+              {heroStats.map((stat) => (
+                <div className="hero-stat" key={stat.label}>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="col-lg-7 hero-content z-index-2 pt-5 pt-lg-0 text-center order-2 order-lg-3 reveal-bottom">
-            <span className="section-label reveal-top">Welcome I&apos;m Available for Work</span>
-            <h1 className="hero-title text-white mb-3 reveal-top delay-1">
-              I&apos;m <span className="text-accent-yellow">{profile.name}</span>
-            </h1>
-            <h2
-              className="section-title text-accent-cyan mb-4 fw-bold reveal-top delay-2"
-              style={{ height: '60px' }}
-            >
-              <span ref={typedRef} />
-            </h2>
-            <p
-              className="lead text-white-50 mb-5 body-text reveal-top delay-3"
-              style={{ maxWidth: '560px', margin: '0 auto 2rem' }}
-            >
-              I don&apos;t just build websites I build{' '}
-              <strong className="text-white">digital engines</strong> that attract customers, grow
-              brands, and generate real results for your business. Ready to stand out from your
-              competition?
-            </p>
-            <div className="d-flex flex-wrap gap-3 align-items-center justify-content-center reveal-top delay-4">
-              <a href="#portfolio" className="cta-btn cta-btn-primary pulse-anim">
-                <i className="fas fa-rocket" /> See My Work
-              </a>
-              <a href="#contact" className="cta-btn cta-btn-outline">
-                <i className="fas fa-paper-plane" /> Let&apos;s Talk
-              </a>
+          <div className="hero-visual">
+            <div className="hero-dots" aria-hidden="true" />
+            <div className="hero-shape" aria-hidden="true" />
+
+            <div className="hero-note" aria-hidden="true">
+              Building
+              <br />
+              Better Web
+              <br />
+              Experiences
+              <span />
+            </div>
+
+            <div className="hero-photo-frame">
+              <img
+                src="/resources/images/yellowbg.png"
+                alt={`${profile.name} — Full-Stack Developer`}
+              />
+            </div>
+
+            <div className="hero-availability">
+              <span className="status-dot" />
+              <div>
+                <small>Currently open for</small>
+                <strong>Freelance &amp; Projects</strong>
+              </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <div className="tools-strip">
+        <div className="container tools-strip-inner">
+          <span className="tools-label">Core Technologies</span>
+          <div className="tools-list">
+            {toolsList.map((tool) => (
+              <span className="tool-chip" key={tool.label}>
+                <i className={tool.icon} style={{ color: tool.color }} />
+                {tool.label}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
-    </section>
+    </>
   );
 }
